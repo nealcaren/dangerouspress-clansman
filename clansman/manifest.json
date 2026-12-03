@@ -1,7 +1,7 @@
 {
  "schema_version": "2-clansman",
- "export_id": "clansman-20261202222148",
- "generated_at": "2026-12-02T22:21:48-05:00",
+ "export_id": "clansman-20261203021158",
+ "generated_at": "2026-12-03T02:11:58-05:00",
  "year": "clansman",
  "label": "1905–1914",
  "atlas_title": "The Clansman on the Road, 1905–1914",
@@ -54,6 +54,7 @@
   "bookings_projected": 10,
   "bookings_unplaced": 0,
   "sources": 1478,
+  "clips": 1445,
   "pq_sources": 18,
   "generated": 5,
   "pass_not_mapped": 0,

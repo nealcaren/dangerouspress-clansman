@@ -91,6 +91,7 @@ async function renderEpisode(id, key) {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const raw = await response.json();
     ep = raw.reader; ep.txKey = `${entry.base || ""}${ep.tx}`;
+    ep.imgBase = entry.base ? `${entry.base}reader/` : "";     /* clipping images are img/<case>/<key>.jpg under reader/ */
     ep.txUrl = `${entry.base ? `${entry.base}reader/` : ""}text/t${String(ep.tx).padStart(2, "0")}.json${entry.v ? `?v=${entry.v}` : V}`;
     if (!ep) throw new Error("Case missing");
   } catch (error) {
@@ -180,7 +181,9 @@ function show(k, scroll = true) {
   document.querySelectorAll("button.cite, .tl button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
   const by = Object.fromEntries(ep.sources.map(x => [x.k, x]));
   const parts = (s.group || [k]).map(g => by[g]).filter(Boolean);
-  const imgs = parts.map(p => p.n ? `<div class="wtext"><p class="small muted">Text as read (${esc(p.label || "OCR")}); open the page for the scan.</p><pre>${esc(textOf(ep, p.k) ?? "Loading text…")}</pre></div>` : "").join("");
+  const imgs = parts.map(p => (p.img ? `<figure><img src="${/^https?:/.test(p.img) ? p.img : (ep.imgBase || "") + p.img}" loading="lazy" alt="Clipping from the ${esc(p.paper)}, ${fmt(p.date)}${p.page ? `, page ${esc(p.page)}` : ""}"><figcaption>${esc(p.img_note || "Cut from the page scan")}</figcaption></figure>` : "")
+    + (!p.n ? "" : p.img ? `<details><summary>Text as read (${esc(p.label || "OCR")})</summary><pre>${esc(textOf(ep, p.k) ?? "Loading text…")}</pre></details>`
+      : `<div class="wtext"><p class="small muted">Text as read (${esc(p.label || "OCR")}); open the page for the scan.</p><pre>${esc(textOf(ep, p.k) ?? "Loading text…")}</pre></div>`)).join("");
   const acc = null;
   const cl = claimsFor(ep, k);
   document.getElementById("clip").innerHTML = `<header><span class="src"><i>${esc(s.paper)}</i>, ${fmt(s.date)}, p. ${s.page}</span>

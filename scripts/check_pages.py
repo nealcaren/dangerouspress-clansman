@@ -6,7 +6,7 @@
 
 Checks, per collection: manifest fields and counts; JSON parses; public IDs safe and unique; every atlas `dir` has a
 reader case; case files match their names and carry an atlas narrative when on the map; every citation, account index,
-clipping number, image and text shard resolves (every numbered source has its text); source dates are YYYY-MM-DD;
+clipping number, image (every `img` is reader/img/<case>/<key>.jpg and exists; unused images warned) and text shard resolves (every numbered source has its text); source dates are YYYY-MM-DD;
 index entries agree with case details; atlas dates, precision, actor types, outcomes and coordinates are valid; the
 bookings layer (coordinates, counties, case links, dates, count); the timeline span; and the ProQuest rule: a source
 from ProQuest (pq) links to its proquest.com docview page (its text is published like any other source). Errors fail the run;
@@ -136,7 +136,7 @@ def check(base):
     warnings += [f"atlas {d}: no booking links to it" for d in sorted(on_map - linked)]
 
     # cases
-    shards = {}
+    shards, used_imgs = {}, set()
     for ix in reader["episodes"]:
         i = ix["id"]
         case = load(base / "cases" / f"{i}.json", errors)
@@ -188,8 +188,12 @@ def check(base):
                 errors.append(f"case {i}: source {s['k']} account index {s['acc']} of {nacc}")
             if not s.get("url"):
                 errors.append(f"case {i}: source {s['k']} has no link")
-            if s.get("img") and not s["img"].startswith("https://") and not (base / "reader" / s["img"]).is_file():
-                errors.append(f"case {i}: missing image {s['img']}")
+            if s.get("img"):
+                used_imgs.add(s["img"])
+                if not re.fullmatch(r"img/[a-z0-9-]+/[A-Za-z0-9_-]+\.jpg", s["img"]):
+                    errors.append(f"case {i}: source {s['k']} image path {s['img']!r} is not img/<case>/<key>.jpg")
+                elif not (base / "reader" / s["img"]).is_file():
+                    errors.append(f"case {i}: missing image {s['img']}")
             for g in s.get("group") or []:
                 if g not in src:
                     errors.append(f"case {i}: source {s['k']} groups unknown {g}")
@@ -213,6 +217,10 @@ def check(base):
             if ix.get(k) != v:
                 errors.append(f"case {i}: index {k} {ix.get(k)!r} differs from the case ({v!r})")
     files = {p.stem for p in (base / "cases").glob("*.json")}
+    imgs = {p.relative_to(base / "reader").as_posix(): p.stat().st_size for p in (base / "reader/img").glob("*/*.jpg")}
+    warnings += [f"unused image {f}" for f in sorted(set(imgs) - used_imgs)]
+    print(f"{base.name}: {len(used_imgs)} clipping images used by sources, {len(imgs)} on disk, "
+          f"{sum(imgs.values()) / 2 ** 20:.1f} MB")
     warnings += [f"orphan case file {f}.json (no reader entry)" for f in sorted(files - rid)]
     return errors, warnings
 
