@@ -1,12 +1,12 @@
 {
  "schema_version": "2-clansman",
- "export_id": "clansman-20261203060932",
- "generated_at": "2026-12-03T06:09:32-05:00",
+ "export_id": "clansman-20261203110358",
+ "generated_at": "2026-12-03T11:03:58-05:00",
  "year": "clansman",
  "label": "1905–1914",
  "atlas_title": "The Clansman on the Road, 1905–1914",
  "reader_title": "The Clansman Cases, 1905–1914",
- "atlas_dek": "<p class=\"dek\">Thomas Dixon&rsquo;s play <i>The Clansman</i> toured from September 1905 to the spring of 1914. Each small grey dot is a booking, a county in one season (913 in all; the 95 larger dark ones were contested). Each coloured dot is a case: one of <span id=\"n\"></span> runs we followed in the papers, coloured by who fought the play there. Vermilion is a Black campaign, purple Black and white residents together, slate white residents or the white press alone, ochre unclear sponsors, green officials acting alone, grey no campaign. A filled dot means the play was kept off, stopped, cut or delayed. Sources: the Black press (Dangerous Press), Chronicling America, the trade papers and ProQuest Historical Newspapers. The story is told in <a href=\"https://dangerouspress.org/stories/a-thousand-nights/\">A Thousand Nights</a>; every case is in the <a href=\"../clansman/reader/\">case reader</a>.</p>",
+ "atlas_dek": "<p class=\"dek\">Thomas Dixon&rsquo;s play <i>The Clansman</i> toured from September 1905 to the spring of 1914. Each small grey dot is a booking, a county in one season (911 in all; the 95 larger dark ones were contested). Each coloured dot is a case: one of <span id=\"n\"></span> runs we followed in the papers, coloured by who fought the play there. Vermilion is a Black campaign, purple Black and white residents together, slate white residents or the white press alone, ochre unclear sponsors, green officials acting alone, grey no campaign. A filled dot means the play was kept off, stopped, cut or delayed. Sources: the Black press (Dangerous Press), Chronicling America, the trade papers and ProQuest Historical Newspapers. The story is told in <a href=\"https://dangerouspress.org/stories/a-thousand-nights/\">A Thousand Nights</a>; every case is in the <a href=\"../clansman/reader/\">case reader</a>.</p>",
  "reader_intro": "<p>158 cases on <i>The Clansman</i>, Thomas Dixon&rsquo;s play, 1905&ndash;1914: 132 booked runs and 26 reports that the coders found were not a run of the play (each says why). Each case gives the account with its citations, the final codes in plain language (two coders, reconciled), the people named, leads to other towns, disputed points and every source. Black-press sources are from the Dangerous Press, white-press pages from Chronicling America and state archives, trade papers from the Internet Archive; their text is shown beside the account. ProQuest Historical Newspapers articles are included as fair-use excerpts of public-domain papers. 4 cases have no written dossier; their short accounts are generated from the coding and marked. The story is in <a href=\"https://dangerouspress.org/stories/a-thousand-nights/\">A Thousand Nights</a>.</p>",
  "months": [
   1,
@@ -15,7 +15,7 @@
  "month_span": [
   [
    1905,
-   8
+   9
   ],
   [
    1914,
@@ -24,7 +24,7 @@
  ],
  "atlas_count": 132,
  "reader_count": 158,
- "booking_count": 913,
+ "booking_count": 911,
  "counts": {
   "cases": 158,
   "atlas": 132,
@@ -48,22 +48,22 @@
    "unknown": 2,
    "cut": 1
   },
-  "bookings": 913,
+  "bookings": 911,
   "bookings_contested": 95,
   "bookings_linked": 128,
   "bookings_projected": 10,
   "bookings_unplaced": 0,
-  "sources": 1600,
-  "clips": 1556,
-  "pq_sources": 34,
+  "sources": 1649,
+  "clips": 1595,
+  "pq_sources": 44,
   "generated": 4,
   "pass_not_mapped": 0,
   "pq_quotes_omitted": 0
  },
  "source": {
   "research": "dangerouspress-culture/boan",
-  "git": "3bb0791",
-  "inputs_sha256": "e1940e144cce5bda",
+  "git": "e98de46",
+  "inputs_sha256": "42d750a00671b42c",
   "codes": "checks/coding_full/final",
   "bookings": "data/derived/clansman_itinerary/runs.csv"
  },
