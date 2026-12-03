@@ -1,0 +1,96 @@
+/* Ink and vermilion, after the story "A Thousand Nights" (dangerouspress.org). Loaded after atlas.css / reader.css.
+   --c1..--c6: who fought the play (atlas categories); --bk, --bk2, --bkbar: the bookings layer and timeline bars. */
+:root {
+  --paper: #f6f4ef;
+  --panel: #efece5;
+  --sheet: #fcfbf8;
+  --ink: #141414;
+  --muted: #6e6a64;
+  --rule: #d3cec4;
+  --accent: #b3381a;
+  --focus: #141414;
+  --land: #e8e5de;
+  --press: #dcd7cc;
+  --county: #d6d1c7;
+  --state: #9c968b;
+  --hl: rgba(210, 67, 31, .2);
+  --tint: #e9c9b9;
+  --other: #b9b3a8;
+  --c1: #d2431f;
+  --c2: #7b3f8c;
+  --c3: #2f4a5c;
+  --c4: #b98a2e;
+  --c5: #3c7a6b;
+  --c6: #8e8577;
+  --bk: #bdb6aa;
+  --bk2: #55524d;
+  --bkbar: #e4dfd5;
+  --k0: #d2431f; --k1: #2f4a5c; --k2: #3c7a6b; --k3: #b98a2e; --k4: #7b3f8c; --k5: #8e8577; --k6: #55524d;
+  --display: "Playfair Display", Georgia, serif;
+  --body: "Lora", Georgia, "Times New Roman", serif;
+  --ui: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121212; --panel: #1b1b1a; --sheet: #222220;
+    --ink: #eeece8; --muted: #9c978f; --rule: #3b3a37; --accent: #f0603e; --focus: #eeece8;
+    --land: #262624; --press: #33322f; --county: #3a3936; --state: #77726a; --hl: rgba(240, 96, 62, .3);
+    --tint: #6b3526; --other: #55524d;
+    --c1: #f0603e; --c2: #b98ad0; --c3: #8fb3c9; --c4: #d9b25e; --c5: #7fc0ae; --c6: #a89f90;
+    --bk: #55524d; --bk2: #c9c3b8; --bkbar: #2c2b29;
+    --k0: #f0603e; --k1: #8fb3c9; --k2: #7fc0ae; --k3: #d9b25e; --k4: #b98ad0; --k5: #a89f90; --k6: #c9c3b8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121212; --panel: #1b1b1a; --sheet: #222220;
+  --ink: #eeece8; --muted: #9c978f; --rule: #3b3a37; --accent: #f0603e; --focus: #eeece8;
+  --land: #262624; --press: #33322f; --county: #3a3936; --state: #77726a; --hl: rgba(240, 96, 62, .3);
+  --tint: #6b3526; --other: #55524d;
+  --c1: #f0603e; --c2: #b98ad0; --c3: #8fb3c9; --c4: #d9b25e; --c5: #7fc0ae; --c6: #a89f90;
+  --bk: #55524d; --bk2: #c9c3b8; --bkbar: #2c2b29;
+  --k0: #f0603e; --k1: #8fb3c9; --k2: #7fc0ae; --k3: #d9b25e; --k4: #b98ad0; --k5: #a89f90; --k6: #c9c3b8;
+  color-scheme: dark;
+}
+html, body { background: var(--paper); color: var(--ink); }
+h1 { font-weight: 700; letter-spacing: -.01em; }
+
+/* Atlas controls and the selected case. */
+.filters { display:flex; flex-wrap:wrap; align-items:end; gap:10px 12px; font:500 13px/1.3 var(--ui); }
+.filters label { display:grid; gap:4px; color:var(--muted); }
+.filters label.grow { flex:1 1 190px; }
+.filters label[hidden] { display:none; }
+.filters input, .filters select, .filters button { min-height:38px; border:1px solid var(--rule); background:var(--sheet); color:var(--ink); padding:7px 9px; font:inherit; }
+.filters input { width:100%; }
+.filters select { max-width: 15em; }
+.filters button { cursor:pointer; }
+.filters :is(input, select, button):focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+#filter-count { color:var(--muted); padding-bottom:9px; }
+.mk.selected circle[data-r] { filter:drop-shadow(0 0 2px var(--ink)); stroke:var(--ink); stroke-width:2.5; }
+@media (max-width:600px) { .filters label:first-child { flex-basis:100%; } .filters select { max-width: none; } }
+
+/* the bookings layer */
+.bk.link { cursor: pointer; }
+.bk.gone { display: none; }
+.bk.link:focus-visible { outline: none; }
+.bk.link:focus-visible circle[data-r] { stroke: var(--focus); stroke-width: 1.5; }
+.bkdot { width:6px; height:6px; border-radius:50%; display:inline-block; background:var(--bk); flex:none; }
+.bkdot.big { width:9px; height:9px; background:var(--bk2); margin-left:-3px; }
+.legend button[aria-pressed="false"] .bkdot { opacity:.35; }
+
+/* Keep the introductory text and map compact on laptop-height screens. */
+.dek { max-width: none; }
+@media (min-width:1041px) {
+  .map { width:min(100%, max(400px, calc((100vh - 315px) * 1.5936))); justify-self:center; }
+}
+
+/* header links (assets/site.js) */
+.years { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font: 500 13.5px/1.3 var(--ui, system-ui, sans-serif); color: var(--muted); }
+.years:empty { display: none; }
+.years a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+.years a[href]:hover { border-bottom-color: currentColor; }
+
+/* reader additions: generated accounts, people, leads, disputed points, ProQuest sources */
+.gen { font: 14px/1.45 var(--ui); background: var(--sheet); border-left: 3px solid var(--accent); padding: 8px 10px; margin: 10px 0; }
+.people td, .leads td { vertical-align: top; }
+.pqnote { font: 13.5px/1.45 var(--ui); color: var(--muted); }

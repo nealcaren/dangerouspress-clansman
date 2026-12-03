@@ -1,0 +1,4 @@
+.DS_Store
+.clansman.tmp/
+.clansman.old/
+__pycache__/
