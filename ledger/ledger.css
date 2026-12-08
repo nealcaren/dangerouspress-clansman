@@ -125,3 +125,9 @@ details.more[open] summary{margin-bottom:8px}
 .foot{font:12.5px/1.5 var(--ui);color:var(--muted);border-top:1px solid var(--rule);padding-top:12px}
 .loading{font:14px var(--ui);color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.summary{background:var(--sheet);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:8px;padding:14px 18px;display:grid;gap:6px}
+.summary h3{margin:0}
+.summary p{margin:0;max-width:75ch;font-size:16.5px;line-height:1.6}
+.summary p.cap{font-size:12.5px}
+.summary .flag{font:13px/1.45 var(--ui);color:var(--ink);background:var(--hl);padding:6px 8px;border-radius:4px}

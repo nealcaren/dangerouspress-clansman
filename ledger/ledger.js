@@ -216,7 +216,7 @@ async function open(id) {
   await loadEvidence();
   if (sel !== id) return;
   const ev = EV[id] || [];
-  det.innerHTML = head(b) + `<div class="dgrid"><div class="dcol">${codes(b)}${decisions(b)}${route(b, run)}</div>` +
+  det.innerHTML = head(b) + summary(b, ev) + `<div class="dgrid"><div class="dcol">${codes(b)}${decisions(b)}${route(b, run)}</div>` +
     `<div class="dcol">${narrative(b, ev)}${evidence(b, ev)}</div></div>`;
   det.querySelectorAll("dt[data-g]").forEach(dt => dt.title = D.glossary[dt.dataset.g] || "");
   const t = det.querySelector("#ev-clipsonly");
@@ -287,6 +287,26 @@ function route(b, run) {
     }).join("")}</ol></section>`;
 }
 
+function summary(b, ev) {
+  const sm = b.sum;
+  if (!sm) return "";
+  const anchorOf = e => e.sd ? `ev-sd-${e.sd}-${e.k}` : `ev-case-${e.case}-${e.k}`;
+  const idx = {};
+  for (const e of ev.filter(e => e.ref)) {
+    for (const key of [e.k, e.ref, e.sd ? `${e.sd}:${e.k}` : `${e.case}/${e.k}`]) if (!(key in idx)) idx[key] = anchorOf(e);
+  }
+  const cases = (b.case_ids || "").split(";").filter(Boolean);
+  const link = k => {
+    if (idx[k]) return `<a class="cite" href="#${E(idx[k])}" data-jump>${E(k.split(/[:/]/).pop())}</a>`;
+    if (cases.includes(k) && D.cases[k]) return `<a class="cite" href="${E(D.cases[k].reader)}">case file</a>`;
+    return `<span class="cite">${E(k.split(/[:/]/).pop())}</span>`;
+  };
+  return `<section class="summary"><h3>Summary</h3><p>${E(sm.t)} ${sm.c.map(link).join("")}</p>
+    <p class="cap">${sm.auto ? "Generated from the booking's codes; no dossier or case file covers this booking."
+      : "Written from the dossier passages, decision rows and case file for this booking; the sources are cited by key."}</p>
+    ${sm.flag ? `<p class="flag">For review: ${E(sm.flag)}</p>` : ""}</section>`;
+}
+
 function citeLinks(keys, sd) {
   return keys.map(k => `<a class="cite" href="#ev-sd-${E(sd)}-${E(k)}" data-jump>${E(k)}</a>`).join("");
 }
@@ -298,8 +318,9 @@ function narrative(b, ev) {
     const ps = n.p.map(i => dz.paras[i]);
     const tl = n.t.map(i => dz.tl[i]);
     const bt = n.bt.map(k => [k, dz.by_town[k]]);
-    h += `<section class="box narr"><h3>From the dossier</h3><div class="src">${E(dz.title)} · the passages that name ${E(b.city)}</div>
-      ${ps.map(p => `<p>${E(p.t)} ${citeLinks(p.c, n.sd)}</p>`).join("") || `<p class="cap">The dossier's account does not name this town; its timeline and sources follow.</p>`}
+    h += `<section class="box narr"><h3>Regional dossier</h3><div class="src">${E(dz.title)}</div>
+      ${ps.length ? `<details class="more"><summary>The ${ps.length} passage${ps.length > 1 ? "s" : ""} that name ${E(b.city)}, all years</summary>${ps.map(p => `<p>${E(p.t)} ${citeLinks(p.c, n.sd)}</p>`).join("")}</details>`
+        : `<p class="cap">The dossier's account does not name this town; its timeline and sources follow.</p>`}
       ${tl.length ? `<h4>Timeline</h4><ul class="tlist">${tl.map(e => `<li><time>${E(e.d)}</time><span>${E(e.x)} ${e.dec ? `<small>(${E(e.dec)})</small>` : ""} ${citeLinks(e.c, n.sd)}</span></li>`).join("")}</ul>` : ""}
       ${bt.length ? `<details class="more"><summary>Dossier codes for this town</summary><dl class="codes">${bt.map(([k, v]) =>
         `<div><h4>${E(k)}</h4><pre style="white-space:pre-wrap;font:12px ui-monospace,Menlo,monospace;margin:0">${E(JSON.stringify(v, null, 1))}</pre></div>`).join("")}</dl></details>` : ""}
@@ -311,7 +332,7 @@ function narrative(b, ev) {
     if (!cs) continue;
     h += `<section class="box narr"><h3>Case file</h3><div class="src">${E(cs.title)} · <a href="${E(cs.reader)}">open in the case reader</a></div>
       ${cs.summary ? `<p>${E(cs.summary)}</p>` : ""}
-      ${cs.paras.length ? `<details class="more"><summary>Full account (${cs.paras.length} paragraphs)</summary>${cs.paras.map(p =>
+      ${cs.paras.length ? `<details class="more" open><summary>Full account (${cs.paras.length} paragraphs)</summary>${cs.paras.map(p =>
         `<p>${E(p.t)} ${p.c.map(k => `<a class="cite" href="#ev-case-${E(c)}-${E(k)}" data-jump>${E(k)}</a>`).join("")}</p>`).join("")}</details>` : ""}
     </section>`;
   }
