@@ -261,13 +261,20 @@ function decisions(b) {
   if (!ids.length) return "";
   return `<section class="box"><h3>Decisions</h3>` + ids.map(id => {
     const d = D.decisions[id] || {};
-    const keys = (d.source_keys || "").split(/[;,\s]+/).filter(Boolean);
+    const keys = (d.source_keys || "").split(/[;,]/).map(k => k.trim()).filter(Boolean);
+    const keyLink = k => {
+      if (k.startsWith("case:")) {
+        const i = k.lastIndexOf(":"), cid = k.slice(5, i), ck = k.slice(i + 1);
+        return `<a class="cite" href="#ev-case-${E(cid)}-${E(ck)}" data-jump>${E(ck)}</a>`;
+      }
+      return `<a class="cite" href="#ev-sd-${E(d.dossier)}-${E(k)}" data-jump>${E(k)}</a>`;
+    };
     return `<div class="dec"><div class="dt">${E(id)} · ${E(d.date)} · ${E(d.decision_type)}</div>
       ${d.local_quote ? `<q>${E(d.local_quote)}</q>` : ""}
       ${d.petitioners_words ? `<div><small>Petitioners' words:</small> <q>${E(d.petitioners_words)}</q></div>` : ""}
       <div class="kv">${Object.entries(DEC_LAB).filter(([k]) => d[k]).map(([k, l]) => `<span>${E(l)}: <b>${E(d[k])}</b></span>`).join("")}</div>
       ${["credit_note", "remembered_note", "pressure_note", "press_agent_note", "ambiguity"].filter(k => d[k]).map(k => `<p class="note">${E(d[k])}</p>`).join("")}
-      ${keys.length ? `<div class="kv">Sources: ${keys.map(k => `<a class="cite" href="#ev-sd-${E(d.dossier)}-${E(k)}" data-jump>${E(k)}</a>`).join(" ")}</div>` : ""}
+      ${keys.length ? `<div class="kv">Sources: ${keys.map(keyLink).join(" ")}</div>` : ""}
     </div>`;
   }).join("") + `</section>`;
 }
