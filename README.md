@@ -17,6 +17,15 @@ unchanged. The story built on these cases is [A Thousand Nights](https://dangero
   questions, related cases, leads to other towns and every source; numbered sources open their text beside the
   account. Links: `clansman/reader/#<id>`, or `#<id>-<key>` to open a source.
 
+- **Booking ledger**, `ledger/`. Every booking of the play (1,044, 1905–1913) from the study's canonical booking file,
+  one row per booking, with the codes the analysis uses (hover a code for its rule), the decision rows on it, the
+  passages of its superdossier and case file that name the town, the company's route that season, and every evidence
+  item: itinerary records with their quotes, dossier and case sources with clippings of the page. Filters for season,
+  region, outcome and its basis, challenge, decisions, dossier coverage, company and clippings. Links: `ledger/#S0530`.
+  Built by `boan/scripts/163_ledger_export.py` (data in `ledger/data/`); clippings share the reader's image tree
+  (`clansman/reader/img/`, superdossier sources under `sd-<dossier>/`), cut by `122_case_site_clips.py --jobs
+  data/derived/ledger_clip_jobs.json`.
+
 All paths are relative, so the site works under a GitHub Pages project path.
 
 ## Rebuild

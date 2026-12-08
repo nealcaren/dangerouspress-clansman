@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clansman Booking Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="ledger.css">
+<div class="wrap">
+ <header class="top">
+  <nav class="sitenav"><a href="../atlas/">Atlas</a><a href="../clansman/reader/">Case reader</a><span aria-current="page">Booking ledger</span></nav>
+  <h1>The Clansman Booking Ledger</h1>
+  <p class="dek" id="dek">Every known booking of Thomas Dixon's play, 1905–1913: the codes the analysis uses, the dossiers' account, the company's route, and the evidence behind each one.</p>
+ </header>
+
+ <section class="board">
+  <div class="mapcol">
+   <div class="legend" id="legend" aria-label="Map key"></div>
+   <div class="map" id="map" role="img" aria-label="Map of bookings"></div>
+   <p class="cap" id="mapcap"></p>
+  </div>
+  <form class="filters" id="filters" autocomplete="off">
+   <label>Town <input id="f-q" type="search" placeholder="Search a town"></label>
+   <label>Season <select id="f-season"></select></label>
+   <label>Region <select id="f-region"></select></label>
+   <label>Outcome <select id="f-outcome"></select></label>
+   <label>Outcome basis <select id="f-basis"></select></label>
+   <label>Challenge <select id="f-challenge"><option value="">All</option><option value="1">Challenged</option><option value="0">No challenge on record</option></select></label>
+   <label>Decisions <select id="f-dec"><option value="">All</option><option value="1">With a decision row</option><option value="0">None</option></select></label>
+   <label>Coverage <select id="f-cov"></select></label>
+   <label>Company <select id="f-company"></select></label>
+   <label class="chk"><input id="f-clip" type="checkbox"> Has clippings</label>
+   <button type="reset" class="btn ghost" id="f-reset">Clear</button>
+   <p class="count" id="count" aria-live="polite"></p>
+  </form>
+ </section>
+
+ <section class="list">
+  <div class="tablewrap"><table id="tbl">
+   <thead><tr>
+    <th data-k="booking_id">ID</th><th data-k="start">Dates</th><th data-k="city">Town</th><th data-k="company">Co.</th>
+    <th data-k="outcome">Outcome</th><th data-k="challenge">Challenge</th><th data-k="decision_ids">Decisions</th>
+    <th data-k="booking_grade">Grades</th><th data-k="coverage">Coverage</th><th data-k="n_ev" class="num">Evidence</th><th data-k="n_img" class="num">Clips</th>
+   </tr></thead>
+   <tbody></tbody>
+  </table></div>
+  <p class="cap" id="tblcap"></p>
+ </section>
+
+ <article class="detail" id="detail" hidden aria-live="polite"></article>
+
+ <footer class="foot" id="foot"></footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="ledger.js" defer></script>
