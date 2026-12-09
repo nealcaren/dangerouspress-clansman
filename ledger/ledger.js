@@ -346,6 +346,15 @@ function narrative(b, ev) {
   return h;
 }
 
+const VER = {A: ["On the page image", "A clipping was cut around the quoted words on the page scan."],
+  B: ["In the page's OCR", "Each quote is in the page's own OCR text (or a re-read that lines up with it at the same spot); no clipping yet."],
+  C: ["Re-read only", "A quote appears only in a machine re-read of the page (GLM-OCR or an image read) that the original OCR does not confirm. Check the page image before relying on it."],
+  D: ["Not found", "A quote could not be found in any saved text of the page."],
+  "-": ["No quote", "The source is cited without a quotation."]};
+function verPill(v) {
+  const x = VER[v];
+  return x ? `<span class="pill ver v${v === "-" ? "n" : v}" title="${E(x[1])}">${v === "-" ? "" : `<b>${v}</b> `}${E(x[0])}</span>` : "";
+}
 function evItem(e) {
   const s = e.ref ? SRC[e.ref] || {} : e;
   const anchor = e.sd ? `ev-sd-${e.sd}-${e.k}` : e.case ? `ev-case-${e.case}-${e.k}` : "";
@@ -354,7 +363,7 @@ function evItem(e) {
   return `<div class="ev" ${anchor ? `id="${E(anchor)}"` : ""} data-img="${img ? 1 : 0}">
     <div class="eh">${e.k ? `<span class="k">${E(e.k)}</span>` : ""}<span class="paper">${E(s.paper || s.type || "Source")}</span>
       <span>${E(s.date)}</span>${s.type ? `<small>${E(s.type)}</small>` : ""}${e.cls ? `<small>· ${E(e.cls)}</small>` : ""}
-      ${e.bg ? `<small>· grades ${E(e.bg)}/${E(e.og)}</small>` : ""}${url ? `<a href="${E(url)}" target="_blank" rel="noopener">page ↗</a>` : ""}</div>
+      ${e.bg ? `<small>· grades ${E(e.bg)}/${E(e.og)}</small>` : ""}${e.ref ? verPill(s.v) : ""}${url ? `<a href="${E(url)}" target="_blank" rel="noopener">page ↗</a>` : ""}</div>
     ${img ? `<figure><img src="${E(img)}" loading="lazy" alt="Clipping: ${E(s.paper)}, ${E(s.date)}"><figcaption>Clipping cut from the page around the quoted passage.</figcaption></figure>` : ""}
     ${q.map(x => `<span class="qt">${E(x)}</span>`).join("")}
     ${s.note ? `<p class="note">${E(s.note)}</p>` : ""}${e.why ? `<p class="note">${E(e.why)}</p>` : ""}
@@ -365,9 +374,13 @@ function evidence(b, ev) {
   const rank = e => (e.kind === "dossier" && e.cls !== "narrative cite" ? 0 : e.kind === "case" ? 1 : 2);
   dz.sort((a, c) => rank(a) - rank(c) || String((SRC[a.ref] || {}).date).localeCompare(String((SRC[c.ref] || {}).date)));
   const nImg = dz.filter(e => (SRC[e.ref] || {}).img).length;
+  const vc = {};
+  dz.forEach(e => { const v = (SRC[e.ref] || {}).v; if (v) vc[v] = (vc[v] || 0) + 1; });
+  const vline = ["A", "B", "C", "D"].filter(v => vc[v]).map(v => `<span title="${E(VER[v][1])}">${v} ${vc[v]}</span>`).join(" · ");
   rec.sort((a, c) => String(a.date).localeCompare(String(c.date)));
   return `<section class="box"><h3>Evidence</h3>
     <div class="evbar"><span>${dz.length} dossier and case sources · ${nImg} clippings · ${rec.length} itinerary records</span>
+      ${vline ? `<span class="vline" title="Source verification: A on the page image, B in the page's OCR, C re-read only, D not found">Verified: ${vline}</span>` : ""}
       ${nImg ? `<label class="chk"><input type="checkbox" id="ev-clipsonly"> Only sources with a clipping</label>` : ""}</div>
     ${dz.map(evItem).join("") || `<p class="cap">No dossier covers this booking; the itinerary records below are its evidence.</p>`}
     ${rec.length ? `<details class="recs" ${dz.length ? "" : "open"}><summary>Itinerary records (${rec.length})</summary>${rec.map(evItem).join("")}</details>` : ""}

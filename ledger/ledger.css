@@ -131,3 +131,11 @@ details.more[open] summary{margin-bottom:8px}
 .summary p{margin:0;max-width:75ch;font-size:16.5px;line-height:1.6}
 .summary p.cap{font-size:12.5px}
 .summary .flag{font:13px/1.45 var(--ui);color:var(--ink);background:var(--hl);padding:6px 8px;border-radius:4px}
+
+/* source verification (A on the page image, B in the page's OCR, C re-read only, D not found) */
+.pill.ver b{font-weight:700}
+.pill.vA{border-color:var(--accent)}
+.pill.vB{border-color:var(--rule)}
+.pill.vC,.pill.vD{border-color:var(--c4);background:var(--hl)}
+.pill.vn{color:var(--muted)}
+.evbar .vline{color:var(--muted)}
