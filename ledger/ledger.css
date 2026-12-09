@@ -139,3 +139,5 @@ details.more[open] summary{margin-bottom:8px}
 .pill.vC,.pill.vD{border-color:var(--c4);background:var(--hl)}
 .pill.vn{color:var(--muted)}
 .evbar .vline{color:var(--muted)}
+.summary .note{font:13px/1.45 var(--ui);color:var(--muted);margin:6px 0 0}
+.summary .note em{font-style:normal;opacity:.85}

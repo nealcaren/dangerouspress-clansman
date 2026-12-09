@@ -311,7 +311,8 @@ function summary(b, ev) {
   return `<section class="summary"><h3>Summary</h3><p>${E(sm.t)} ${sm.c.map(link).join("")}</p>
     <p class="cap">${sm.auto ? "Generated from the booking's codes; no dossier or case file covers this booking."
       : "Written from the dossier passages, decision rows and case file for this booking; the sources are cited by key."}</p>
-    ${sm.flag ? `<p class="flag">For review: ${E(sm.flag)}</p>` : ""}</section>`;
+    ${sm.flag ? (sm.ruled ? `<p class="note">Sources disagree: ${E(sm.flag)} <em>Reviewed (ledger rulings ${E(sm.ruled)}).</em></p>`
+                          : `<p class="flag">For review: ${E(sm.flag)}</p>`) : ""}</section>`;
 }
 
 function citeLinks(keys, sd) {
